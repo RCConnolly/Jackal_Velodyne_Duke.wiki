@@ -25,16 +25,16 @@ Path planning to a target cell with obstacle-avoidance is performed using the [m
 The [move_base_client.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/move_base_client.py) module was created for this project to provide a simple interface for sending goals to the move_base node.
 
 <p align="center">
-    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_rviz_path.gif">
+    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_rviz_move_base.gif">
 </p>
 
 ## Rotating to sample
 
 Once the robot has reached the target cell, it must rotate to face toward the sample material. The function _findNearestObject()_ in [nav_module.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/nav_module.py) was created to calculate the rotation angle required to turn toward the wall. This function queries the most recent LiDAR scan, and uses this measurement to determine the direction of the closest object to the sensor. Based on the assumption that the sample material will be the closest object once the robot has reached its target cell, the angle provided by this function can be used as a goal pose to pass to the move_base node using the [move_base_client.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/move_base_client.py) mentioned above.
 
-// insert image of LiDAR view
-
-// insert gif of rotating to wall
+<p align="center">
+    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_lidar_rotate.gif">
+</p>
 
 ## Driving to & Reversing from sample
 
