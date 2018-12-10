@@ -14,7 +14,9 @@ The motion planning algorithm used in this project decomposes the robot's domain
 
 The _listen_-action navigation was tested using the [jackal-simulator](https://www.clearpathrobotics.com/assets/guides/jackal/simulation.html) with Gazebo and [navigation with a map](https://www.clearpathrobotics.com/assets/guides/jackal/navigation.html) set-up. Results of a test simulation moving to a sequence of target cells and performing the listener navigation actions is displayed below.
 
-// insert gif / video of full sequence navigation
+<p align="center">
+    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_full_path.gif">
+</p>
 
 ## Navigating to target cells
 
@@ -22,7 +24,9 @@ Path planning to a target cell with obstacle-avoidance is performed using the [m
 
 The [move_base_client.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/move_base_client.py) module was created for this project to provide a simple interface for sending goals to the move_base node.
 
-// insert gif/vid of RViz path plan to target cell
+<p align="center">
+    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_rviz_path.gif">
+</p>
 
 ## Rotating to sample
 
