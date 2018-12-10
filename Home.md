@@ -24,7 +24,9 @@ Path planning to a target cell with obstacle-avoidance is performed using the [m
 
 The [move_base_client.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/move_base_client.py) module was created for this project to provide a simple interface for sending goals to the move_base node.
 
-// insert gif/vid of RViz path plan to target cell
+<p align="center">
+    <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_rviz_path.gif">
+</p>
 
 ## Rotating to sample
 
