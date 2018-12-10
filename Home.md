@@ -14,7 +14,7 @@ The motion planning algorithm used in this project decomposes the robot's domain
 
 The _listen_-action navigation was tested using the [jackal-simulator](https://www.clearpathrobotics.com/assets/guides/jackal/simulation.html) with Gazebo and [navigation with a map](https://www.clearpathrobotics.com/assets/guides/jackal/navigation.html) set-up. Results of a test simulation moving to a sequence of target cells and performing the listener navigation actions is displayed below.
 
-// insert gif / video of full sequence navigation
+![full_path_gif](https://github.com/RCConnolly/Jackal_Velodyne_Duke.wiki/images/jackal_full_path.gif)
 
 ## Navigating to target cells
 
