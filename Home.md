@@ -30,7 +30,9 @@ The [move_base_client.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blo
 
 ## Rotating to sample
 
-Once the robot has reached the target cell, it must rotate to face toward the sample material. The function _findNearestObject()_ in [nav_module.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/nav_module.py) was created to calculate the rotation angle required to turn toward the sample. This function queries the most recent LiDAR scan, and uses this measurement to determine the direction of the closest object to the sensor. Based on the assumption that the sample material will be the closest object once the robot has reached its target cell, the angle provided by this function can be used as a goal pose to pass to the _move_base_ node. The visualization below displays the obstacle boundaries measured by the LiDAR sensor in red, and shows the robot performing the rotation step as it turns clockwise.
+Once the robot has reached the target cell, it must rotate to face toward the sample material. The function _findNearestObject()_ in [nav_module.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/nav_module.py) was created to calculate the rotation angle required to turn toward the sample. This function queries the most recent LiDAR scan, and uses this measurement to determine the direction of the closest object to the sensor. 
+
+Based on the assumption that the sample material will be the closest object once the robot has reached its target cell, the angle provided by this function can be used as a goal pose to pass to the _move_base_ node. The visualization below displays the robot performing the rotation step as it turns clockwise, with obstacle boundaries measured by the LiDAR sensor shown in red.
 
 <p align="center">
     <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/jackal_lidar_rotate.gif">
@@ -40,7 +42,7 @@ Once the robot has reached the target cell, it must rotate to face toward the sa
 
 In order to perform impedance measurements, the acoustic sensor needs to be positioned very close to the sample material, which can be accomplished by driving the robot sufficiently close to the sample. To accomplish this, the robot must drive straight toward the wall after it has finished the rotation step described above. 
 
-Since the robot must navigate with such close proximity to obstacles during this step, the _move_base_ node cannot be used. This is because the _move_base_ node relies on an obstacle map to calculate it's trajectories, and this map adds an "inflation radius" to each obstacle. Object inflation propagates cost values out from occupied cells that decrease with distance. It is often the case that when navigating within the inflation radius, the _move_base_ node will determine the robot to be stuck and thus try to execute "escape" behaviors, which too are often unsuccessful. Once escape behaviors fail, the goal navigation will be aborted. 
+Since the robot must navigate with such close proximity to obstacles during this step, the _move_base_ node cannot be used. This is because the _move_base_ node relies on an obstacle map to calculate it's trajectories, and this map adds an "inflation radius" to each obstacle. Object inflation propagates cost values out from occupied cells that decrease with distance. It is often the case that when navigating within the inflation radius, the _move_base_ node will determine the robot to be stuck and thus try to execute "escape" behaviors, which too are often unsuccessful. Once escape behaviors fail, the goal navigation is aborted. 
 
 Instead, the [odom_drive_to_wall.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/odom_drive_to_wall.py) module was created, which provides an interface for driving a specified distance measured only by wheel odometry and without obstacle-avoidance. The target distance is calculated using the robot's footprint size and by measuring the distance to the nearest object using the findNearestObject() function mentioned above. This distance is short enough that odometry drift is negligible, providing sufficiently accurate measurements of the robot's movement.
 
@@ -60,10 +62,10 @@ ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and f
 
 One issue that needs to be evaluated is the positional accuracy of the robot when driving close to the sample material. Acoustic impedance measurements require a distance of approximately 0.012m between the material and the acoustic sensor.
 This translational precision in unobtainable by the robot due to two important factors:
-1. Based on limitations of the Jackal's wheel motors and other specifications of it's design, the yaw goal tolerance used by the _move_base_ node is [specified by Clearpath Robotics](https://github.com/jackal/jackal/blob/kinetic-devel/jackal_navigation/params/base_local_planner_params.yaml) to be 0.157 radians (~ 9 degrees). This tolerance impacts robot's ability to face directly toward the sample during rotation, and reducing this tolerance may cause the robot to oscillate by repeatedly overshooting the specified angular goal.
-2. The datasheet of the [Velodyne LiDAR Puck](https://velodynelidar.com/vlp-16.html) states that the range resolution of each scan is typically +/- 3cm. Thus when calculating the distance to the wall using LiDAR measurements, it's accuracy cannot be within 0.012m.
+1. Based on limitations of the Jackal's wheel motors, the yaw goal tolerance used by the _move_base_ node is [specified by Clearpath Robotics](https://github.com/jackal/jackal/blob/kinetic-devel/jackal_navigation/params/base_local_planner_params.yaml) to be 0.157 radians (~ 9 degrees). This tolerance impacts robot's ability to face directly toward the sample during rotation, and reducing this tolerance may cause the robot to oscillate by repeatedly overshooting the specified angular goal.
+2. The datasheet of the [Velodyne LiDAR Puck](https://velodynelidar.com/vlp-16.html) states that the range resolution of each scan is typically +/- 3cm. Thus when calculating the distance to the wall using LiDAR measurements, it's accuracy cannot be within 0.012m as needed.
 
-My current recommendation is to drive the robot toward the sample until it actually makes contact with it, and have the acoustic sensor offset from the front of the robot at the required distance of 0.012m. Making contact with the obstacle is the only method of ensuring an exact position of the sensor.
+My current recommendation is to drive the robot toward the sample until it actually makes contact with it, and have the acoustic sensor offset from the front of the robot at the required distance of 0.012m. Making contact with the obstacle is the only method for the Jackal (without modification) to ensure an exact position of the sensor relative to the wall.
 
 ## Multiple robots
 
@@ -71,5 +73,5 @@ Code is currently in development for simulating multiple Jackal robots that can 
 
 ## Pose estimation with cameras
 
-Image processing needs to be integrated from the on-board cameras to determine pose estimates of the robot with respect to sample materials so that a target position can be calculated for the robot to move toward.
+Image processing needs to be integrated from the on-board cameras to determine pose estimates of the robot with respect to sample materials so that a target position can be calculated for the robot.
 
