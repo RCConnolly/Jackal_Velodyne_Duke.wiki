@@ -96,5 +96,3 @@ Further coordination between the Jackals and the ground station computer is requ
 4. The workstation waits until both Jackals have finished their respective tasks, and then these 4 steps are repeated for the remainder of the sample locations.
 
 A demonstration video of the two Jackal's simultaneously navigating in a shared environment and alternating between "speaker" and "listener" is linked [here](https://drive.google.com/file/d/1yyPT1Y4oDbl0ELB7v4jwXlaPKIXDaPHJ/view)
-
-TODO LINK TO VIDEO OF SPEAKER & LISTENER
