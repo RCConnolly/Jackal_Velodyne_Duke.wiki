@@ -65,7 +65,7 @@ ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and f
 
 To test the code displayed in the simulations above, a single jackal acted as the "listener" robot and navigated to two goals in the testing environment. It then used it's LiDAR sensor to determine the position of that sample, assuming it was the closest object. Then it turned and drove toward the sample, making contact with it to ensure consistent positioning for measuring acoustic impedance.
 
-A demonstration video of a single robot performing the "listener" task at two goal locations is found [HERE](https://drive.google.com/file/d/1clPE3SIjcKOsBLrnSOdo38rQPslgqmsc/view)
+Check out this [DEMONSTRATION VIDEO](https://drive.google.com/file/d/1clPE3SIjcKOsBLrnSOdo38rQPslgqmsc/view) of a single robot performing the "listener" task at two goal locations.
 
 ## 2. Odometry Accuracy Testing
 
@@ -85,7 +85,7 @@ Two Jackals can be navigated simultaneously by a ground station computer by usin
 
 Once the multi-master network is established with the necessary ROS topics synced between computers, simultaneous navigation of the robots can be performed by sending _move_base_ goals to each Jackal via the ground station computer and progressing to the next goal after both Jackals reach their previous goal.
 
-See the following link for a [demonstration video](https://drive.google.com/file/d/1JxkrWdYuFflltvznUtYNfBUyzOvnMOfF/view) of both robots navigating to specified goal positions in a test environment.
+Check out this [DEMONSTRATION VIDEO](https://drive.google.com/file/d/1JxkrWdYuFflltvznUtYNfBUyzOvnMOfF/view) of both robots navigating to specified goal positions in a test environment.
 
 ## 4. Coordinated "listener" and "speaker" navigation with two Jackals
 
@@ -95,4 +95,4 @@ Further coordination between the Jackals and the ground station computer is requ
 3. Each Jackal will notify the workstation computer once it is properly positioned for data collection, and after both Jackals are in position they are notified to begin performing their tasks. Once the listener is done collecting measurements, it will reverse 0.5m away from the sample so that it is at an appropriate distance from obstacles to navigate to its next location.
 4. The workstation waits until both Jackals have finished their respective tasks, and then these 4 steps are repeated for the remainder of the sample locations.
 
-A demonstration video of the two Jackal's simultaneously navigating in a shared environment and alternating between "speaker" and "listener" is linked [here](https://drive.google.com/file/d/1yyPT1Y4oDbl0ELB7v4jwXlaPKIXDaPHJ/view)
+View this [DEMONSTRATION VIDEO](https://drive.google.com/file/d/1yyPT1Y4oDbl0ELB7v4jwXlaPKIXDaPHJ/view) of the two Jackal's simultaneously navigating in a shared environment and alternating between "speaker" and "listener".
