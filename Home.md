@@ -67,7 +67,7 @@ ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and f
 
 ## Coordinated move_base goal completion with two Jackals
 
-<video src="../coord_move_base.MOV" width="400" height="300" controls preload></video>
+<video src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/coord_move_base.mp4" width="400" height="300" controls preload></video>
 
 
 ## Coordinated "listener" and "speaker" navigation with two Jackals
