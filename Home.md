@@ -54,7 +54,7 @@ After the robot has performed its _listening_ task, it must reverse away from th
 
 # Real-World Navigation
 
-ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and for testing new code, but the results need to be tested on the actual Jackal robot to get a true understanding of the performance. Several testing scenarios were conducted to evaluate the performance of Jackal navigation, including:
+ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and for testing new code, but the results need to be verified on the actual Jackal robot to get a true understanding of the performance. Several testing scenarios were conducted to evaluate the performance of Jackal navigation, including:
 
 1. Navigating a single Jackal as the "listener" robot.
 2. Distance accuracy testing for odometry driving.
@@ -63,36 +63,38 @@ ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and f
 
 ## 1. Single Jackal "Listener" Navigation
 
-To test the code displayed in the simulations above, a single jackal acted as the "listener" robot and navigated to two goals in the testing environment. It then used it's LiDAR sensor to determine the position of that sample, assuming it was the closest object. Then it turned and drove toward the sample, making contact with the block that the sample was placed on.
+To test the code displayed in the simulations above, a single jackal acted as the "listener" robot and navigated to two goals in the testing environment. It then used it's LiDAR sensor to determine the position of that sample, assuming it was the closest object. Then it turned and drove toward the sample, making contact with it to ensure consistent positioning for measuring acoustic impedance.
 
-__TODO: GOOGLE DRIVE VIDEO OF SINGLE JACKAL ACTING AS LISTENER__
+A demonstration video of a single robot performing the "listener" task at two goal locations is found [HERE](https://drive.google.com/file/d/1clPE3SIjcKOsBLrnSOdo38rQPslgqmsc/view)
 
 ## 2. Odometry Accuracy Testing
 
-During the "drive to sample" phase of the listener navigation, only the odometry frame of the robot is used to determine how far the Jackal has moved. The reason for this is that the Jackal is navigating so closely to the wall, that move_base would often determine the goal unfeasible due to the proximity to obstacles. Therefore, the Jackal must essentially drive "blind" toward the wall until its measures that it has moved the measured distance to that obstacle.
+During the "drive to sample" phase of the listener navigation, only the odometry coordinate frame of the robot is used to determine how far the Jackal has moved. The reason for this is that the Jackal is navigating so closely to the wall that move_base would often determine the goal unfeasible due to the proximity to obstacles. Therefore, the Jackal must essentially drive "blind" toward the wall until its measures that it has moved the specified distance.
 
-To get an idea of the Jackal's precision when navigating with respect to the odometry frame, a test was conducted to drive the robot straight a specified distance and measure the error between it's final position and it's goal distance. A distance of 1 meter was selected and the test was conducted 10 times both forward and backward. Interestingly, the robot was consistently stopping approximately 60-65mm short of the goal distance but this inaccuracy was constant among each trial, with the variation being within 5 mm. The test was repeated at a larger distance of 2 meters, and the error approximately double to 130mm. From these two sample distances, it appears that there may be a linear relationship between travel distance and the positional inaccuracy, however, more tests at varying goal distances would need to be completed to validate this assumption. 
+To get an idea of the Jackal's precision when navigating with respect to the odometry frame, a test was conducted to drive the robot straight a specified distance and measure the error between it's final position and the goal distance. A distance of 1 meter was selected and the test was conducted 10 times both forward and backward. Interestingly, the robot was consistently stopping approximately 60-65mm short of the goal distance, but this inaccuracy was consistent among each trial, with the variation being within 5 mm. The test was repeated at a larger distance of 2 meters, and the error approximately doubled to 130mm. From these two sample distances, it appears that there may be a linear relationship between travel distance and the positional inaccuracy, however, more tests at varying goal distances would need to be completed to validate this hypothesis. 
 
-My assumption is that the Jackal's specified wheel diameters may not exactly match the their true diameter during operation since the tires are deformable and their size can vary depending on the amount they're inflated. Another potential factor is slippage on the tile flooring.
+I suspect that this inaccuracy is caused by the Jackal's specified wheel diameters not exactly matching the their true diameter during operation. Since the tires are deformable, their size can vary depending on the amount they're inflated. Another potential factor is slippage on the tile flooring causing the amount of wheel rotation not to match the expected transnational movement.
 
 ## 3. Coordinated move_base goal completion with two Jackals
 
-Two Jackals can be navigated simultaneously by a ground station computer by using a multi-master ROS network. The term multi-master is used because each Jackal and the desktop is running its own individual ROS network. Coordination between each of the network is achieved using the [multimaster_fkie](http://wiki.ros.org/multimaster_fkie) package, which allows each ROS network to discover other ROS master nodes and share specified topics between them. The communication diagram of the dual vehicle multi-master network is displayed in the figure below.
+Two Jackals can be navigated simultaneously by a ground station computer by using a multi-master ROS network. The term multi-master is used because each Jackal and the workstation computer is running its own individual ROS network. Communication between each of the networks is achieved using the [multimaster_fkie](http://wiki.ros.org/multimaster_fkie) package, which allows each ROS network to discover other ROS master nodes and share specified topics between them. The communication diagram of the dual vehicle multi-master network is displayed in the figure below.
 
 <p align="center">
     <img src="https://github.com/RCConnolly/Jackal_Velodyne_Duke/wiki/images/comm_control_flow.png" width="550">
 </p>
 
-Once the multi-master network is established with the necessary ROS topics synced between computers, simultaneous navigation of the robots can be performed by sending _move_base_ goals to each Jackal via the ground station computer and progressing to the next goal after both Jackals reach their previous goal
+Once the multi-master network is established with the necessary ROS topics synced between computers, simultaneous navigation of the robots can be performed by sending _move_base_ goals to each Jackal via the ground station computer and progressing to the next goal after both Jackals reach their previous goal.
 
-TODO LINK TO VIDEO OF COORDINATED MOVEMENT
+See the following link for a [demonstration video](https://drive.google.com/file/d/1JxkrWdYuFflltvznUtYNfBUyzOvnMOfF/view) of both robots navigating to specified goal positions in a test environment.
 
 ## 4. Coordinated "listener" and "speaker" navigation with two Jackals
 
-Further coordination between the Jackals and the ground station computer is required to navigate the robots for the task of active acoustic impedance mapping. The specific s
+Further coordination between the Jackals and the ground station computer is required to navigate the robots for the task of active acoustic impedance mapping. The specific steps are:
 1. The workstation computer sends each Jackal its first goal position and their associated task, being either to "speak" or to "listen".
-2. Once the listener Jackal reaches its goal position, it uses the LiDAR sensor to detect the position of the sample and communicates that "sample position" to the speaker robot in the '/map' coordinate frame. Both robots will then turn toward that robot, and the listener will drive forward using the odometry coordinate frame to make contact with the sample.
-3. Each Jackal will notify the workstation computer once it is properly positioned for data collection, and after both Jackals are in position they are notified to begin performing their tasks. Once the listener is done collected measurements, it will reverse 0.5m away from the sample so that it is a proper distance from it and ready to navigate to its next location.
-4. The workstation waits until both Jackals have finished their respective tasks, and these 4 steps are repeated for the remainder of the sample locations.
+2. Once the listener Jackal reaches its goal position, it uses the LiDAR sensor to detect the position of the sample and communicates that "sample position" to the speaker robot in the '/map' coordinate frame. Both robots will then turn toward that sample, and the listener will drive forward using the odometry coordinate frame to make contact with the sample.
+3. Each Jackal will notify the workstation computer once it is properly positioned for data collection, and after both Jackals are in position they are notified to begin performing their tasks. Once the listener is done collecting measurements, it will reverse 0.5m away from the sample so that it is at an appropriate distance from obstacles to navigate to its next location.
+4. The workstation waits until both Jackals have finished their respective tasks, and then these 4 steps are repeated for the remainder of the sample locations.
+
+A demonstration video of the two Jackal's simultaneously navigating in a shared environment and alternating between "speaker" and "listener" is linked [here](https://drive.google.com/file/d/1yyPT1Y4oDbl0ELB7v4jwXlaPKIXDaPHJ/view)
 
 TODO LINK TO VIDEO OF SPEAKER & LISTENER
