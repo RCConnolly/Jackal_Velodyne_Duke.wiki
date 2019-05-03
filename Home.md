@@ -52,26 +52,19 @@ Instead, the [odom_drive_to_wall.py](https://github.com/RCConnolly/Jackal_Velody
 
 After the robot has performed its _listening_ task, it must reverse away from the wall to a separation distance outside of the inflation radius and large enough for _move_base_ to calculate a feasible path to the next target cell. This reversal is accomplished by moving the robot backward using the same [odom_drive_to_wall.py](https://github.com/RCConnolly/Jackal_Velodyne_Duke/blob/master/navigation/odom_drive_to_wall.py) module as before.
 
-# Next-steps:
+# Real-World Navigation
 
-## Simulation Performance Validation
+ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and for testing new code, but the results need to be tested on the actual Jackal robot to get a true understanding of the performance. Several testing scenarios were conducted to evaluate the performance of Jackal navigation, including:
 
-ROS tools such as Gazebo and RViz are useful for proof-of-concept purposes and for testing new code, but the results need to be tested on the actual Jackal robot to get a true understanding of the performance. We are currently working with Duke Networking to allow connecting to the Jackal robots over Duke's wireless and wired connections in Hudson Hall.
+1. Navigating a single Jackal as the "listener" robot.
+2. Distance accuracy testing for odometry driving.
+3. Coordinated completion of Move_Base ROS goals with two Jackal robots using the multi-master framework.
+4. Coordinated navigation of both Jackals as "speaker" and "listener".
 
-## Improved Separation Accuracy
+## Single Jackal "Listener" Navigation
 
-One issue that needs to be evaluated is the positional accuracy of the robot when driving close to the sample material. Acoustic impedance measurements require a distance of approximately 0.012m between the material and the acoustic sensor.
-This translational precision in unobtainable by the robot due to two important factors:
-1. Based on limitations of the Jackal's wheel motors, the yaw goal tolerance used by the _move_base_ node is [specified by Clearpath Robotics](https://github.com/jackal/jackal/blob/kinetic-devel/jackal_navigation/params/base_local_planner_params.yaml) to be 0.157 radians (~ 9 degrees). This tolerance impacts robot's ability to face directly toward the sample during rotation, and reducing this tolerance may cause the robot to oscillate by repeatedly overshooting the specified angular goal.
-2. The datasheet of the [Velodyne LiDAR Puck](https://velodynelidar.com/vlp-16.html) states that the range resolution of each scan is typically +/- 3cm. Thus when calculating the distance to the wall using LiDAR measurements, it's accuracy cannot be within 0.012m as needed.
+## Odometry Accuracy Testing
 
-My current recommendation is to drive the robot toward the sample until it actually makes contact with it, and have the acoustic sensor offset from the front of the robot at the required distance of 0.012m. Making contact with the obstacle is the only method for the Jackal (without modification) to ensure an exact position of the sensor relative to the wall.
+## Coordinated move_base goal completion with two Jackals
 
-## Multiple robots
-
-Code is currently in development for simulating multiple Jackal robots that can each follow a sequence of _listening_ targets in a shared environment.
-
-## Pose estimation with cameras
-
-Image processing needs to be integrated from the on-board cameras to determine pose estimates of the robot with respect to sample materials so that a target position can be calculated for the robot.
-
+## Coordinated "listener" and "speaker" navigation with two Jackals
